@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-RTkDPWTOqSdRPeVDFVWgs3RpvBJFfzRBb7N+9Pbl+T8='; style-src 'sha256-1qyN/Y25GdCJ3VcnByVa4oGxiJcxWcU82M8dnVKcGus='; connect-src 'none'; img-src data:; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Focus Grove</title><style>*{box-sizing:border-box}
+:root{--ink:#173e34;--mute:#51685e;--rule:#d9e1d5;--pine:#1c5645;--mint:#d9efdc;--sand:#eed5a6;--paper:#fffefa}
+body{margin:0;color:var(--ink);background:#f6f7f1;font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header{width:min(1060px,92vw);margin:auto}
+header,.word,nav,.row,button,.line,.legend,.tabs,.tip{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header,.row,.tip{justify-content:space-between}
+header{padding:21px 0;border-bottom:1px solid var(--rule)}
+.word strong{font:700 24px Georgia;letter-spacing:-1px}
+small,.word strong,.desc b{display:block}
+small,.info,.sub output,.foot{font-size:13px;color:var(--mute)}
+.insignia{background:var(--pine);border-radius:50% 50% 12px 50%;color:#faf3cd;font-size:32px;line-height:45px;width:45px;text-align:center}
+button,select,input{color:inherit;font:inherit;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:9px 13px}
+button,select{cursor:pointer;font-weight:600;font-size:14px}
+button{display:inline-flex;justify-content:center;transition:background .15s}
+button:hover:not(:disabled){background:#e8f1e4}
+button:disabled{opacity:.48;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #b4782c;outline-offset:2px}
+.primary,.tabs button[aria-pressed=true]{background:var(--pine);color:white;border-color:var(--pine)}
+.primary:hover:not(:disabled){background:#093a2b}
+.top{margin:18px 0}
+.tabs{background:#e7ecdf;padding:4px;border-radius:13px;gap:3px}
+.tabs button{border:0;background:transparent;padding:7px 18px}
+.hero{position:relative;overflow:hidden;border-radius:23px;background:linear-gradient(120deg,#f1e9ce,#f9eac3 54%,#f6dfaf);isolation:isolate}
+.heroText{padding:29px 36px;width:56%;background:linear-gradient(90deg,#f3eacd 45%,transparent)}
+.heroText>.row{justify-content:start;gap:26px}
+.heroText span b{margin-inline-start:5px}
+h1{font:500 78px/1.1 Georgia,serif;margin:5px 0 12px;letter-spacing:-4px}
+h1 span{font:22px system-ui;letter-spacing:0}
+.art{position:absolute;height:100%;inset-inline-end:0;bottom:0;width:57%;z-index:-1;mask-image:linear-gradient(90deg,transparent,#000 16%)}
+[dir=rtl] .art{transform:scaleX(-1)}
+[dir=rtl] .heroText{background:linear-gradient(-90deg,#f3eacd 45%,transparent)}
+.grid{display:grid;grid-template-columns:1.36fr 1fr;gap:20px;align-items:start;margin:20px 0 45px}
+.card,dialog{background:var(--paper);border:1px solid var(--rule);border-radius:22px;padding:24px;box-shadow:0 6px 15px #26442004;min-width:0}
+h2{font-size:20px;line-height:1.3;margin:0;overflow-wrap:anywhere;letter-spacing:-.03em}
+ul{list-style:none;padding:0;margin:14px 0 0}
+li{padding:17px 0;border-top:1px solid #e2e6dd}
+li:last-child{padding-bottom:0}
+.line{flex-wrap:nowrap;gap:6px}
+.desc{flex:1;min-width:0;overflow-wrap:anywhere}
+.desc b{font-size:16px}
+.dot{height:37px;width:37px;display:grid;place-items:center;background:var(--mint);border-radius:14px;font-weight:bold;margin-inline-end:6px}
+.g1{background:#fbe2b9}.g2{background:#dfe7f6}.g3{background:#e8e4da}
+.line button,.closed .sub button{background:transparent;border:0;color:var(--mute);font-size:20px;padding:3px 8px}
+.sub{margin-top:10px;justify-content:end;gap:6px}
+.sub button{padding:6px 13px}
+.sub output{font:600 15px monospace;margin-inline-end:auto;padding-inline-start:49px}
+.playing output{color:#267453}
+.closed .sub{margin:3px 0 0}
+.closed .sub button{font-size:12px;font-weight:500}
+.blank{text-align:center;color:var(--mute);padding:65px 0 75px!important}
+.blank strong{display:inline-block;color:#477963;font-size:38px;line-height:75px;width:75px;border-radius:50%;background:#eef3e9}
+.legend{margin:18px 0;gap:15px;font-size:13px;color:var(--mute)}
+.legend span:before{content:"";display:inline-block;background:var(--sand);width:10px;height:10px;border-radius:3px;margin-inline-end:6px}
+.legend span+span:before{background:var(--pine)}
+.bar{margin-bottom:18px;font-size:14px}
+.bar span{font-size:13px;color:var(--mute)}
+progress{display:block;appearance:none;width:100%;border:none;margin-top:5px;height:7px;background:#f0f2eb;border-radius:6px;overflow:hidden}
+progress::-webkit-progress-bar{background:#f0f2eb}
+progress::-webkit-progress-value{background:var(--sand);border-radius:6px}
+progress+progress::-webkit-progress-value{background:var(--pine)}
+progress::-moz-progress-bar{background:var(--sand)}
+progress+progress::-moz-progress-bar{background:var(--pine)}
+.info{border-top:1px solid var(--rule);padding-top:14px}
+.foot{margin-top:12px;font-size:12px}
+.foot button{color:#964831;background:transparent;border:0}
+dialog{width:min(94vw,440px);color:inherit}
+dialog::backdrop{background:#0b302968;backdrop-filter:blur(3px)}
+dialog p{color:var(--mute);font-size:14px}
+dialog .row{margin-top:16px}
+dialog>.primary{margin-top:20px}
+label{display:block;margin-top:18px;font-weight:600;font-size:14px}
+label input,label select{display:block;width:100%;margin-top:6px;font-size:16px;font-weight:400;min-width:0}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tip{margin-top:14px;border-radius:14px;padding:12px;background:#e4f0df}
+.end{justify-content:end}
+[hidden]{display:none!important}
+#toast:not(:empty){position:fixed;bottom:8%;left:5%;max-width:90%;padding:12px 18px;border-radius:12px;background:#7d3522;color:white}
+@media(max-width:840px){.grid{grid-template-columns:1fr}.heroText{width:72%;padding:23px}.art{width:61%}.heroText>.row{gap:10px}.top{gap:8px}}
+@media(max-width:580px){body{font-size:14px}.word strong{font-size:19px}.word small{font-size:11px}.insignia{display:none}header{gap:4px;padding:12px 0}nav{gap:5px}nav>*{padding:8px}#stat span{display:none}.heroText{width:90%;padding:17px 16px 65px}.heroText>.row{flex-direction:column;align-items:start;gap:3px}.art{width:90%;height:auto}.heroText,[dir=rtl] .heroText{background:none}h1{font-size:58px}.card{padding:17px 15px}.top{margin:13px 0}.grid{margin-top:14px;gap:12px}h2{font-size:17px}.sub output{padding:0}.sub button{padding:6px 9px}.fields{display:block}.line{gap:3px}.heroText>.row span{background:#f7eacbdf;border-radius:6px;padding:1px 5px}}
+
+</style></head>
+<body><header></header><main></main><dialog id="modal"></dialog><div id="toast" role="status"></div><script>const TEXT={"stats": "使用统计|使用統計|Usage|利用状況|사용 통계|Uso|Utilisation|Nutzung|Uso|Статистика|الاستخدام", "privacy": "默认关闭。仅在此浏览器统计近 30 天的次数，不上传。停用即清除。|預設關閉。只在此瀏覽器統計近 30 天的次數，不上傳。停用即清除。|Off by default. Counts for 30 days stay in this browser. Switch off to erase.|初期設定はオフ。30 日分の回数を端末に保存。オフで消去。|기본 꺼짐. 이 브라우저에 30일간 횟수만 저장하며 끄면 삭제합니다.|Desactivado por defecto. Recuentos locales de 30 días. Desactiva para borrar.|Désactivé par défaut. Compteurs locaux sur 30 jours. Désactiver pour effacer.|Standardmäßig aus. Zählt 30 Tage lokal. Ausschalten löscht alles im Zähler.|Desativado por padrão. Contagens locais de 30 dias. Desative para apagar.|По умолчанию выключено. Счётчики за 30 дней хранятся локально. Отключение их удаляет.|معطّل افتراضياً. تُحفظ الأعداد محلياً لمدة ٣٠ يوماً وتُمسح عند التعطيل.", "opens": "打开|開啟|Opens|起動|실행|Aperturas|Ouvertures|Aufrufe|Aberturas|Запуски|مرات الفتح", "uses": "操作|操作|Actions|操作|동작|Acciones|Actions|Aktionen|Ações|Действия|الإجراءات", "exports": "导出次数|匯出次數|Exports|出力数|내보낸 횟수|Exportaciones|Exports|Exporte|Exportações|Выгрузки|مرات التصدير", "on": "开启统计|開啟統計|Enable|有効にする|켜기|Activar|Activer|Aktivieren|Ativar|Включить|تفعيل", "off": "停用并清除|停用並清除|Disable and erase|停止して消去|끄고 삭제|Desactivar y borrar|Désactiver et effacer|Ausschalten und löschen|Desativar e apagar|Отключить и очистить|تعطيل ومسح", "export": "导出|匯出|Export|出力|내보내기|Exportar|Exporter|Exportieren|Exportar|Экспорт|تصدير", "error": "操作失败，请检查输入和浏览器设置|操作失敗，請檢查輸入與瀏覽器設定|Check your input and browser settings|入力とブラウザ設定を確認してください|입력 및 브라우저 설정을 확인하세요|Revisa los datos y el navegador|Vérifiez les données et le navigateur|Eingaben und Browser prüfen|Confira a entrada e o navegador|Проверьте ввод и браузер|تحقق من البيانات وإعدادات المتصفح", "reset": "重置|重設|Reset|リセット|초기화|Restablecer|Réinitialiser|Zurücksetzen|Redefinir|Сброс|إعادة ضبط", "save": "保存|儲存|Save|保存|저장|Guardar|Enregistrer|Speichern|Salvar|Сохранить|حفظ", "del": "删除|刪除|Delete|削除|삭제|Eliminar|Supprimer|Löschen|Excluir|Удалить|حذف", "demo": "示例|範例|Example|例|예시|Ejemplo|Exemple|Beispiel|Exemplo|Пример|مثال", "title": "长伴 · 专注复盘|長伴 · 專注復盤|Focus journal|集中の記録|집중 기록|Diario de enfoque|Journal de concentration|Fokusjournal|Diário de foco|Дневник фокуса|دفتر التركيز", "mine": "我的任务|我的任務|My tasks|自分のタスク|내 작업|Mis tareas|Mes tâches|Meine Aufgaben|Minhas tarefas|Мои задачи|مهامي", "session": "本次专注|本次專注|Session focus|今回の集中|이번 집중|Enfoque actual|Concentration actuelle|Fokuszeit|Foco atual|Время фокуса|تركيز الجلسة", "plan": "计划分钟|計畫分鐘|Planned min|予定（分）|계획 분|Min previstos|Min prévues|Geplante Min.|Min previstos|План, мин|الدقائق المخططة", "actual": "专注分钟|專注分鐘|Focused min|集中（分）|집중 분|Min de enfoque|Min de concentration|Fokusminuten|Min de foco|Фокус, мин|دقائق التركيز", "done": "已完成|已完成|Completed|完了|완료|Completadas|Terminées|Erledigt|Concluídas|Готово|مكتملة", "task": "任务名称（可留空）|任務名稱（可留空）|Task name (optional)|タスク名（任意）|작업 이름 (선택)|Tarea (opcional)|Tâche (facultatif)|Aufgabe (optional)|Tarefa (opcional)|Задача (необязательно)|اسم المهمة (اختياري)", "add": "添加任务|新增任務|Add task|追加|작업 추가|Añadir|Ajouter|Hinzufügen|Adicionar|Добавить|إضافة مهمة", "read": "阅读|閱讀|Reading|読書|독서|Lectura|Lecture|Lesen|Leitura|Чтение|قراءة", "make": "创作|創作|Creating|制作|창작|Creación|Création|Gestalten|Criação|Творчество|إبداع", "practice": "练习|練習|Practice|練習|연습|Práctica|Exercice|Üben|Prática|Практика|تمرين", "other": "其他|其他|Other|その他|기타|Otro|Autre|Sonstiges|Outro|Другое|أخرى", "start": "计时|計時|Start|開始|시작|Iniciar|Démarrer|Start|Iniciar|Старт|ابدأ", "pause": "暂停|暫停|Pause|一時停止|일시정지|Pausar|Pause|Pause|Pausar|Пауза|إيقاف", "finish": "完成|完成|Finish|完了|완료|Finalizar|Terminer|Abschließen|Concluir|Завершить|إنهاء", "undo": "撤销完成|撤銷完成|Reopen|再開|다시 열기|Reabrir|Rouvrir|Wieder öffnen|Reabrir|Вернуть|إعادة فتح", "edit": "修改|修改|Edit|編集|수정|Editar|Modifier|Ändern|Editar|Изменить|تعديل", "back": "取消|取消|Cancel|キャンセル|취소|Cancelar|Annuler|Abbrechen|Cancelar|Отмена|إلغاء", "kind": "类别|類別|Category|分類|분류|Categoría|Catégorie|Kategorie|Categoria|Раздел|الفئة", "recap": "分类复盘|分類復盤|Review by category|分類別の記録|분류별 회고|Por categoría|Par catégorie|Nach Kategorie|Por categoria|По категориям|حسب الفئة", "suggest": "下次建议|下次建議|Next estimate|次の目安|다음 예상|Próxima estimación|Estimation suivante|Nächste Schätzung|Próxima estimativa|Новая оценка|التقدير التالي", "use": "采用|採用|Apply|適用|적용|Aplicar|Appliquer|Anwenden|Aplicar|Применить|تطبيق", "clear": "全部清除|全部清除|Erase all|すべて消去|모두 삭제|Borrar todo|Tout effacer|Alles löschen|Apagar tudo|Очистить всё|مسح الكل", "exportAll": "导出汇总|匯出彙總|Export totals|集計を出力|합계 내보내기|Exportar totales|Exporter les totaux|Summen exportieren|Exportar totais|Экспорт итогов|تصدير المجاميع", "load": "导入汇总|匯入彙總|Import totals|集計を読込|합계 가져오기|Importar totales|Importer les totaux|Summen laden|Importar totais|Импорт итогов|استيراد المجاميع", "imported": "已含导入汇总|已含匯入彙總|Includes imported totals|読込分を含む|가져온 합계 포함|Incluye importación|Import inclus|Inklusive Import|Inclui importação|С учётом импорта|يشمل المجاميع المستوردة", "warning": "文件只含各类任务数与分钟合计，仍可能透露个人习惯。请私下保管。|檔案只含各類任務數與分鐘合計，仍可能透露個人習慣。請妥善保管。|Only counts and minutes by category. Totals can reveal habits. Keep this file private.|分類別の件数と分数のみです。習慣がわかるため非公開で保管してください。|분류별 건수와 시간만 담지만 습관이 드러날 수 있습니다. 비공개로 보관하세요.|Solo cantidades y minutos por categoría. Pueden revelar hábitos. Guarda el archivo en privado.|Les totaux par catégorie peuvent révéler vos habitudes. Gardez le fichier privé.|Nur Anzahl und Minuten je Kategorie. Die Summen können Gewohnheiten zeigen. Privat aufbewahren.|Só contagens e minutos por categoria. Podem revelar hábitos. Guarde o arquivo em privado.|Только число задач и минуты по категориям. Они могут раскрыть привычки. Храните файл в тайне.|أعداد ودقائق حسب الفئة فقط. قد تكشف العادات. احتفظ بالملف لنفسك.", "wipe": "清除任务、导入汇总与本机统计？已下载的文件需单独删除。|清除任務、匯入彙總與本機統計？已下載的檔案需另行刪除。|Erase tasks, imports and local usage? Downloaded files remain.|タスク、集計、利用統計を消しますか？保存済みファイルは残ります。|작업, 가져온 합계와 통계를 지울까요? 다운로드한 파일은 남습니다.|¿Borrar tareas, importaciones y uso? Las descargas se conservan.|Effacer tâches, imports et statistiques ? Les téléchargements restent.|Aufgaben, Importe und Statistik löschen? Downloads bleiben erhalten.|Apagar tarefas, importações e uso? Downloads permanecem.|Очистить задачи, импорт и статистику? Скачанные файлы останутся.|مسح المهام والمجاميع والإحصاءات؟ تبقى الملفات المنزّلة.", "notice": "离线使用。刷新或离开页面会清空任务，名称不会写入汇总。|離線使用。重新整理或離開頁面會清空任務，名稱不會寫入彙總。|Offline. Reloading or leaving clears tasks. Titles never appear in totals.|オフライン。再読込や移動でタスクは消えます。集計に名前は含みません。|오프라인. 새로고침하거나 나가면 작업이 사라집니다. 합계에 이름은 없습니다.|Sin conexión. Al salir o recargar se borran las tareas. Los totales omiten nombres.|Hors ligne. Les tâches disparaissent au départ ou au rechargement. Totaux sans noms.|Offline. Verlassen oder Neuladen löscht Aufgaben. Summen ohne Namen.|Offline. Sair ou recarregar apaga tarefas. Totais sem nomes.|Офлайн. При выходе или обновлении задачи исчезнут. Итоги без названий.|دون اتصال. تُمسح المهام عند المغادرة أو التحديث. لا أسماء في المجاميع.", "demoNote": "虚构示例，和你的任务分开。|虛構範例，與你的任務分開。|Fictional examples, separate from your tasks.|架空の例。自分のタスクとは別です。|내 작업과 분리된 가상 예시입니다.|Ejemplos ficticios separados de tus tareas.|Exemples fictifs séparés de vos tâches.|Fiktive Beispiele, getrennt von eigenen Aufgaben.|Exemplos fictícios separados das suas tarefas.|Примеры вымышлены и отделены от ваших задач.|أمثلة خيالية منفصلة عن مهامك.", "empty": "添加第一项任务，或试用示例。|新增第一項任務，或試用範例。|Add a task or try the example.|タスクを追加するか、例をお試しください。|작업을 추가하거나 예시를 보세요.|Añade una tarea o prueba el ejemplo.|Ajoutez une tâche ou essayez l’exemple.|Aufgabe hinzufügen oder Beispiel testen.|Adicione uma tarefa ou teste o exemplo.|Добавьте задачу или откройте пример.|أضف مهمة أو جرّب المثال.", "rule": "根据同类已完成任务调整，下限为原计划的一半，上限为两倍。|依同類已完成任務調整，下限為原計畫的一半，上限為兩倍。|Based on completed tasks in this category, bounded to 0.5–2× the plan.|同じ分類の完了記録から予定の0.5～2倍で調整。|같은 분류의 완료 기록으로 계획의 0.5~2배 안에서 조정합니다.|Usa tareas terminadas de la categoría, entre 0,5 y 2 veces el plan.|Selon les tâches terminées de la catégorie, entre 0,5 et 2 fois le plan.|Je nach erledigten Aufgaben dieser Kategorie, 0,5–2× des Plans.|Com base nas tarefas concluídas da categoria, de 0,5 a 2 vezes o plano.|По завершённым задачам категории, от 0,5 до 2 планов.|وفق المهام المكتملة من الفئة نفسها، بين نصف الخطة وضعفها.", "book": "读一篇短篇小说|讀一篇短篇小說|Read a short story|短編を読む|단편 읽기|Leer un cuento|Lire une nouvelle|Kurzgeschichte lesen|Ler um conto|Прочитать рассказ|قراءة قصة قصيرة", "draw": "画一张海报|畫一張海報|Sketch a poster|ポスターを描く|포스터 그리기|Dibujar un cartel|Dessiner une affiche|Plakat entwerfen|Desenhar um cartaz|Набросать плакат|رسم ملصق", "fold": "练习折纸|練習摺紙|Practice origami|折り紙の練習|종이접기 연습|Practicar origami|Faire de l’origami|Origami üben|Praticar origami|Сложить оригами|تدريب على الأوريغامي", "notes": "整理读书笔记|整理讀書筆記|Review reading notes|読書メモ整理|독서 노트 정리|Revisar notas|Relire les notes|Notizen ordnen|Rever anotações|Разобрать записи|تنظيم الملاحظات", "replace": "导入会替换之前的汇总，保留本次任务。|匯入會取代先前的彙總，保留本次任務。|Import replaces earlier totals and keeps current tasks.|既存の集計を置き換え、今回のタスクは残します。|기존 합계를 바꾸고 이번 작업은 유지합니다.|Sustituye los totales anteriores y conserva las tareas actuales.|Remplace les totaux importés et conserve les tâches en cours.|Ersetzt alte Summen und behält die aktuellen Aufgaben.|Substitui totais anteriores e mantém as tarefas atuais.|Заменит итоги импорта, сохранив текущие задачи.|يستبدل المجاميع السابقة ويحتفظ بالمهام الحالية.", "before": "请在完成本次首项任务前导入|請在完成本次首項任務前匯入|Import before completing your first task|最初のタスク完了前に読込|첫 작업 완료 전에 가져오세요|Importa antes de completar la primera tarea|Importer avant de terminer la première tâche|Vor Abschluss der ersten Aufgabe importieren|Importe antes de concluir a primeira tarefa|Импортируйте до завершения первой задачи|استورد قبل إكمال أول مهمة"};
+const APP={id:'focus-grove',brand:'Focus Grove',icon:'✳'};
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s)),E=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const local={get(k){try{return JSON.parse(localStorage.getItem(APP.id+'.1.'+k))}catch{return null}},set(k,v){try{localStorage.setItem(APP.id+'.1.'+k,JSON.stringify(v));return true}catch{return false}},del(k){try{localStorage.removeItem(APP.id+'.1.'+k)}catch{}}}
+const codes='zh-CN zh-TW en ja ko es fr de pt ru ar'.split(' '),languages='简体中文 繁體中文 English 日本語 한국어 Español Français Deutsch Português Русский العربية'.split(' ')
+let lang=((/^zh/i.test(navigator.language))?(/tw|hk|hant/i.test(navigator.language)?'zh-TW':'zh-CN'):navigator.language.split('-')[0])
+if(!codes.includes(lang))lang='en'
+const ix=()=>codes.indexOf(lang),tr=s=>s.split('|')[ix()]||s.split('|')[2],L=k=>tr(TEXT[k])
+const $main=$('main')
+function shell(){
+ document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr'
+ document.title=L('title')+' · '+APP.brand
+ $('header').innerHTML=`<div class="word"><span class="insignia">${APP.icon}</span><div><strong>${APP.brand}</strong><small>${L('title')}</small></div></div>
+ <nav><button id="stat" title="${L('stats')}"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" stroke-width="3"><path d="M3 17V9 M9 17V1 M15 17V6"/></svg> <span>${L('stats')}</span></button><select id="lang" aria-label="Language">${codes.map((c,i)=>`<option value="${c}" ${c===lang?'selected':''}>${languages[i]}</option>`).join('')}</select></nav>`
+ $('#lang').onchange=e=>{lang=e.target.value;shell();render()}
+ $('#stat').onclick=stats
+}
+const btn=(id,text,cls='')=>`<button id="${id}" class="${cls}">${text}</button>`
+function toast(v){const o=$('#toast');o.textContent=v;clearTimeout(toast.timer);toast.timer=setTimeout(()=>o.textContent='',3000)}
+function exportFile(name,s,type='text/plain'){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:type+';charset=utf-8'}));a.download=APP.id+'-'+name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1800)
+}
+function readStats(){
+ let obj=local.get('events')
+ if(!obj||Array.isArray(obj)||typeof obj!=='object')return null
+ const d=Math.floor(Date.now()/86400000)
+ const size=Object.keys(obj).length
+ for(let k in obj)if(!/^\d+$/.test(k)||+k<d-29||+k>d||!Array.isArray(obj[k])||obj[k].length!==3||!obj[k].every(n=>Number.isSafeInteger(n)&&n>=0&&n<=1e7))delete obj[k]
+ if(size!==Object.keys(obj).length)local.set("events",obj)
+ return obj
+}
+function count(i=1){
+ const a=readStats();if(!a)return
+ const row=a[Math.floor(Date.now()/86400000)]??=[0,0,0]
+ row[i]++;local.set('events',a)
+}
+function stats(){
+ const d=$('dialog'),a=readStats(),s=Object.values(a||{}).reduce((v,row)=>v.map((n,i)=>n+row[i]),[0,0,0])
+ d.innerHTML=`<div class="row"><h2>${L('stats')}</h2>${btn('close','×')}</div><p>${L('privacy')}</p>${a?['opens','uses','exports'].map((k,i)=>`<div class="row"><span>${L(k)}</span><b>${s[i]}</b></div>`).join('')+btn('snapshot',L('export')):''} ${btn('opt',L(a?'off':'on'),'primary')}`
+ $('#close').onclick=()=>d.close()
+ $('#opt').onclick=()=>{if(a)local.del('events');else if(local.set('events',{}))count(0);else{d.close();toast(L('error'));return}stats()}
+ if(a)$('#snapshot').onclick=()=>exportFile('usage.json',JSON.stringify({product:APP.id,version:1,counts:s}),'application/json')
+ if(!d.open)d.showModal()
+}
+function download(name,s,mime){count(2);exportFile(name,s,mime)}
+function start(){shell();render();count(0)}
+
+// No browser storage, clock access, network, or task names in the planning model.
+const groups = ['read', 'make', 'practice', 'other'];
+function emptyTotals() {
+  return groups.map(() => [0, 0, 0]);
+}
+function summarize(base, tasks) {
+  const totals = base.map(row => row.slice());
+  for (const task of tasks) {
+    if (task.actual === null) continue;
+    const row = totals[task.group];
+    row[0]++;
+    row[1] += task.plan;
+    row[2] += task.actual;
+  }
+  return totals;
+}
+function suggestion(totals, group, estimate) {
+  const [n, planned, actual] = totals[group];
+  if (!n) return estimate;
+  // A 30-minute prior keeps one very short task from dominating.
+  const factor = Math.max(.5, Math.min(2, (actual + 30) / (planned + 30)));
+  return Math.max(1, Math.min(720, Math.round(factor * estimate)));
+}
+function report(totals) {
+  return JSON.stringify({format:'focus-grove/1', totals:totals.map(([n,p,a])=>[n,p,a])}, null, 2);
+}
+function parseReport(s) {
+  function fail(){throw Error('Invalid summary')}
+  if (typeof s !== 'string' || s.length > 4096) fail();
+  const obj = JSON.parse(s);
+  if (obj?.format !== 'focus-grove/1' || Object.keys(obj).length !== 2 ||
+      !Array.isArray(obj.totals) || obj.totals.length !== groups.length) fail();
+  return obj.totals.map(row => {
+    if (!Array.isArray(row) || row.length !== 3 ||
+        !row.every(x => Number.isSafeInteger(x) && x>=0)) fail();
+    const [n,p,a]=row;
+    if (n>100000000 || p<n || p>720*n || a>1440*n) fail();
+    return [n,p,a];
+  });
+}
+function elapsed(task, now) {
+  return Math.min(86400000, task.ms + (task.start === null ? 0 : Math.max(0, now-task.start)));
+}
+function pauseAll(tasks,now) {
+  for(const t of tasks) {
+    t.ms=elapsed(t,now);
+    t.start=null;
+  }
+}
+function toggle(tasks,task,now){
+  if (!tasks.includes(task) || task.actual!==null) return;
+  const running=task.start!==null;
+  pauseAll(tasks,now);
+  if (!running && task.ms<86400000) task.start=now;
+}
+
+const modal=$('#modal');
+const clock=()=>performance.now();
+let items=[], base=emptyTotals(), imported=false, demo=location.hash==='#demo', draftGroup=0, draftPlan=30, epoch=0;
+const newTask=(group,plan,title='',actual=null,key='')=>({group,plan,title,actual,key,ms:0,start:null});
+function examples(){
+  return [newTask(0,25,'',null,'notes'),newTask(0,30,'',42,'book'),
+    newTask(1,45,'',35,'draw'),newTask(2,15,'',15,'fold')]
+}
+let samples=examples();
+const active=()=>demo?samples:items;
+const totals=()=>summarize(demo?emptyTotals():base,active());
+const label=t=>t.key?L(t.key):t.title||L(groups[t.group]);
+function formatClock(ms){
+ const sec=Math.floor(ms/1000);
+ return [Math.floor(sec/60),sec%60].map(x=>String(x).padStart(2,'0')).join(':')
+}
+function landscape(){
+ const tree=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-2 0v-90h4V0Z" fill="#314f3b"/><path d="M0-124 -15-80 -9-82 -23-50 -15-52 -29-19 29-19 15-52 23-50 9-82 15-80Z" fill="currentColor"/><path d="M0-115 -2-23 23-23 10-54 18-53 6-84 10-83Z" fill="#142f29" opacity=".17"/></g>`;
+ return `<svg class="art" aria-hidden="true" viewBox="0 0 580 220" preserveAspectRatio="xMaxYMax slice">
+ <circle cx="388" cy="86" r="54" fill="#ffbf60"/><circle cx="388" cy="86" r="68" stroke="#e7aa4c" stroke-width="1" opacity=".6" fill="none"/>
+ <path fill="#b8c7a3" d="M0 205 Q130 165 215 110T355 103Q400 130 470 94T580 55V220H0Z"/>
+ <path fill="#82a58b" d="M40 220Q190 113 279 135Q362 154 450 105T580 90V220Z"/>
+ <g color="#55806e">${Array.from({length:19},(_,i)=>tree(290+i*17,174-i*2,.18+(i*7%11)*.023)).join('')}</g>
+ <path fill="#54816a" d="M0 220Q180 145 310 159Q430 173 580 105V220Z"/>
+ <path fill="#2d604f" d="M240 220Q422 155 580 148V220Z"/>
+ <g color="#224b3c">${tree(505,188,.86)+tree(557,177,1.24)+tree(467,190,.58)+tree(200,194,.48)+tree(225,200,.76)}</g>
+ <path fill="#153e33" d="M120 220Q212 164 360 199Q438 213 580 157V220Z"/>
+ <path fill="none" stroke="#425c48" stroke-width="2.5" stroke-linecap="round" d="M235 57q9-4 15 4 5-9 14-8m12-20q6-1 10 4 4-6 10-5m-30 42q5-3 10 2 3-5 9-5"/></svg>`
+}
+function popup(title,body,submit,ok='save'){
+ modal.innerHTML=`<form autocomplete="off"><h2>${E(title)}</h2>${body}<div class="row end"><button type="button" id="cancel">${L('back')}</button><button class="primary" id="confirm">${L(ok)}</button></div></form>`;
+ $('#cancel').onclick=()=>modal.close();
+ $('dialog form').onsubmit=e=>{e.preventDefault();if(submit()!==false)modal.close()};
+ modal.onclose=()=>modal.replaceChildren();
+ modal.showModal()
+}
+function ask(title,desc,action){
+ popup(L(title),`<p>${E(desc)}</p>`,action,title)
+}
+function options(group){
+ return groups.map((k,i)=>`<option value="${i}" ${i===group?'selected':''}>${L(k)}</option>`).join('')
+}
+function editor(t){
+ const g=t?.group??(demo?0:draftGroup), plan=t?.plan??(demo?30:draftPlan);
+ popup(L(t?'edit':'add'),`<label>${L('task')}<input id="name" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="72" value="${t?.key||t?.title?E(label(t)):''}"></label>
+ <div class="fields"><label>${L('kind')}<select id="kind">${options(g)}</select></label>
+ <label>${L('plan')}<input id="estimate" type="number" required min="1" max="720" value="${plan}"></label></div>
+ <div class="tip"><span id="recommend"></span> <button type="button" id="apply">${L('use')}</button></div><p>${L('rule')}</p>`,()=>{
+   const title=$('#name').value.trim(), group=+$('#kind').value, plan=+$('#estimate').value;
+   if(t)Object.assign(t,{title,group,plan,key:''});
+   else active().unshift(newTask(group,plan,title));
+   if(!demo){draftGroup=group;draftPlan=plan}
+   count();render()
+ },t?'save':'add');
+ const ref=t?summarize(demo?emptyTotals():base,active().filter(x=>x!==t)):totals(), input=$('#estimate');
+ function rec(){
+  const g=+$('#kind').value, n=ref[g][0], next=suggestion(ref,g,+input.value);
+  $('.tip').hidden=!n||!input.validity.valid;
+  $('#recommend').textContent=L('suggest')+' · '+next+' min';
+  $('#apply').onclick=()=>{input.value=next;$('.tip').hidden=true}
+ }
+ input.oninput=rec;$('#kind').onchange=rec;rec()
+}
+function finish(t){
+ if(t.start!==null){pauseAll(active(),clock());render()}
+ const m=t.actual??(t.ms?Math.min(1440,Math.ceil(t.ms/60000)):t.plan);
+ popup(label(t),`<p>${L('plan')} · ${t.plan} &nbsp; / &nbsp; ◷ ${formatClock(t.ms)}</p>
+ <label>${L('actual')}<input id="minutes" type="number" min="0" max="1440" required value="${m}"></label>`,()=>{
+  t.actual=+$('#minutes').value;count();render()
+ })
+}
+function erase(){
+ epoch++;items=[];base=emptyTotals();imported=false;samples=examples();demo=false;
+ draftPlan=30;draftGroup=0;local.del('events');$('#toast').textContent='';render();
+ if(readStats())toast(L('error'))
+}
+function taskMarkup(t,i){
+ const closed=t.actual!==null, playing=t.start!==null;
+ return `<li data-i="${i}" class="${closed?'closed':playing?'playing':''}">
+ <div class="line"><span class="dot g${t.group}">${closed?'✓':playing?'Ⅱ':'○'}</span>
+ <div class="desc"><b dir="auto">${E(label(t))}</b><small>${L(groups[t.group])} · ${t.plan} min ${closed?'→ '+t.actual+' min':''}</small></div>
+ <button data-act="edit" aria-label="${L('edit')}" title="${L('edit')}">✎</button>
+ <button data-act="del" aria-label="${L('del')}" title="${L('del')}">×</button></div>
+ <div class="row sub">${closed?`<button data-act="undo">↶ ${L('undo')}</button><button data-act="finish">${L('actual')} · ${t.actual}</button>`:
+ `<output dir="ltr">${formatClock(elapsed(t,clock()))}</output>
+ <button data-act="start" ${t.ms>=86400000?'disabled':''}>${playing?'Ⅱ '+L('pause'):'▷ '+L('start')}</button>
+ <button data-act="finish" class="primary">✓ ${L('finish')}</button>`}</div></li>`
+}
+function render(){
+ const rows=active(), current=summarize(emptyTotals(),rows), stats=totals();
+ const sum=i=>current.reduce((a,x)=>a+x[i],0), max=Math.max(1,...stats.flatMap(x=>x.slice(1)));
+ $main.innerHTML=`<div class="row top"><div class="tabs"><button id="mine" aria-pressed="${!demo}">${L('mine')}</button><button id="sample" aria-pressed="${demo}">${L('demo')}</button></div>
+ <small>${demo?L('demoNote'):L('notice')}</small></div>
+ <section class="hero">${landscape()}<div class="heroText"><b>${L('session')}</b><h1>${sum(2)} <span>min</span></h1>
+ <div class="row"><span>${L('done')} <b>${sum(0)} / ${rows.length}</b></span><span>${L('plan')} <b>${rows.reduce((n,t)=>n+t.plan,0)}</b></span></div></div></section>
+ <div class="grid"><section class="card"><div class="row"><h2>${L(demo?'demo':'mine')}</h2>${btn('add','＋ '+L('add'),'primary')}</div>
+ <ul>${rows.map(taskMarkup).join('')||`<li class="blank"><strong>✳</strong><p>${L('empty')}</p></li>`}</ul></section>
+ <aside><section class="card"><div class="row"><h2>${L('recap')}</h2>${!demo&&imported?`<small>${L('imported')}</small>`:''}</div>
+ <div class="legend"><span>${L('plan')}</span><span>${L('actual')}</span></div>
+ ${stats.map(([n,p,a],i)=>`<div class="bar"><div class="row"><b>${L(groups[i])} · ${n}</b><span dir="ltr">${p} / ${a} min</span></div>
+ <progress aria-label="${L('plan')}" value="${p}" max="${max}"></progress><progress aria-label="${L('actual')}" value="${a}" max="${max}"></progress></div>`).join('')}
+ <p class="info">${L('rule')}</p>
+ <div class="row">${demo?btn('reset',L('reset')):btn('import','↑ '+L('load'))}${btn('export','↓ '+L('exportAll'))}</div>
+ <input id="upload" type="file" accept=".json" hidden></section>
+ <div class="row foot">${demo?btn('exit',L('mine')):btn('wipe',L('clear'))}<span>Focus Grove · 0.9 RC</span></div></aside></div>`;
+ const switchMode=d=>{if(d!==demo){epoch++;pauseAll(active(),clock());demo=d;render()}};
+ $('#sample').onclick=()=>switchMode(true);$('#mine').onclick=()=>switchMode(false);
+ $('#add').onclick=()=>editor();
+ $('ul').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const t=active()[+b.closest('li').dataset.i];
+  switch(b.dataset.act){
+   case 'edit':editor(t);break;
+   case 'del':ask('del',label(t),()=>{active().splice(active().indexOf(t),1);render()});break;
+   case 'start':toggle(active(),t,clock());count();render();break;
+   case 'finish':finish(t);break;
+   case 'undo':t.actual=null;count();render();break
+  }
+ };
+ $('#export').disabled=!stats.some(r=>r[0]);
+ $('#export').onclick=()=>ask('exportAll',L('warning'),()=>download(demo?'demo.json':'totals.json',report(stats),'application/json'));
+ if(demo){
+  $('#exit').onclick=()=>switchMode(false);$('#reset').onclick=()=>{samples=examples();render()}
+ }else{
+  $('#wipe').onclick=()=>ask('clear',L('wipe'),erase);
+  $('#import').disabled=items.some(t=>t.actual!==null);
+  if($('#import').disabled)$('#import').title=L('before');
+  $('#import').onclick=()=>$('#upload').click();
+  $('#upload').onchange=async e=>{
+   const file=e.target.files[0],id=++epoch;e.target.value='';if(!file)return;
+   try{
+    if(file.size>4096)throw Error();
+    const next=parseReport(await file.text());
+    if(id!==epoch||demo||modal.open||items.some(t=>t.actual!==null))return;
+    ask('load',L('replace'),()=>{base=next;imported=true;count();render()})
+   }catch{if(id===epoch)toast(L('error'))}
+  }
+ }
+}
+setInterval(()=>{
+ for(const el of all('li.playing')){
+  const t=active()[+el.dataset.i],ms=elapsed(t,clock());
+  if(ms>=86400000){pauseAll(active(),clock());render();break}
+  el.querySelector('output').textContent=formatClock(ms)
+ }
+},500);
+window.addEventListener('pagehide',()=>{
+ epoch++;items=[];base=emptyTotals();imported=false;demo=false;samples=examples();
+ draftGroup=0;draftPlan=30;modal.close();modal.replaceChildren();$main.replaceChildren();
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)render()});
+
+start();
+</script></body></html>
